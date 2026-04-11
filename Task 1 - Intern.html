@@ -31,7 +31,13 @@
             let text = '';
             
             for (let i = 0; i < data.length; i++) {
-                let formattedDate = new Date(data[i].creation_date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+                const [year, month, day] = data[i].creation_date.split("-");
+                const dateObject = new Date(year, month - 1, day);
+                const formattedDate = dateObject.toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                });
                 text += `Article "${data[i].title}" (Page ID ${data[i].page_id}) was created at ${formattedDate}.\n`;
             }
 
